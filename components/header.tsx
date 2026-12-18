@@ -71,10 +71,6 @@ export function Header() {
 
         {/* Right: Actions */}
         <div className="flex items-center gap-1">
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground h-8 px-3 text-sm font-medium">
-            + Create
-          </Button>
-
           <Button
             variant="ghost"
             size="sm"

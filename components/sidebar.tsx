@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Home, ChevronRight, Plus, MoreHorizontal, ExternalLink, Settings, Users, Table2, BookOpen } from "lucide-react"
+import { Home, ChevronRight, Plus, MoreHorizontal, ExternalLink, Settings, Users, Table2, BookOpen, LoaderCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -64,6 +64,12 @@ export function Sidebar() {
   })
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isDarkSidebar, setIsDarkSidebar] = useState(false)
+  const [isProjectMenuLoading, setIsProjectMenuLoading] = useState(false)
+
+  const handleProjectMenuClick = () => {
+    setIsProjectMenuLoading(true)
+    window.setTimeout(() => setIsProjectMenuLoading(false), 900)
+  }
   const pathname = usePathname()
 
   useEffect(() => {
@@ -371,8 +377,51 @@ export function Sidebar() {
               )}
             </div>
           ))}
+          {!isCollapsed && projectsItems.map((project) => (
+            <section key={project.id} className="mt-4 px-1">
+              <div className="flex items-center justify-between px-2 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <span>{project.name}</span>
+                {project.hasMore && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`More options for ${project.name}`}
+                    className="h-6 w-6 text-muted-foreground hover:text-foreground"
+                    onClick={handleProjectMenuClick}
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
+              {project.children.map((child) => (
+                <Link
+                  key={child.id}
+                  href={child.href}
+                  className={cn(
+                    "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors",
+                    pathname === child.href
+                      ? "bg-primary/10 font-medium text-primary"
+                      : "text-foreground/80 hover:bg-foreground/5 hover:text-foreground",
+                  )}
+                >
+                  <child.icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{child.name}</span>
+                </Link>
+              ))}
+            </section>
+          ))}
         </div>
       </div>
+      {isProjectMenuLoading && (
+        <div
+          role="status"
+          aria-label="Loading project menu"
+          className="fixed right-4 top-14 z-50 rounded-md border border-border bg-card p-2 text-muted-foreground shadow-md"
+        >
+          <LoaderCircle className="h-4 w-4 animate-spin" />
+        </div>
+      )}
     </aside>
   )
 }
