@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts"
+import { AmChartsDonut } from "@/components/amcharts-donut"
 import {
   Star,
   LinkIcon,
@@ -347,27 +348,11 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={statusData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={80}
-                  outerRadius={120}
-                  paddingAngle={2}
-                  dataKey="value"
-                >
-                  {statusData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={statusColors[index % statusColors.length]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}
-                  labelStyle={{ color: "var(--color-foreground)" }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
+            <AmChartsDonut
+              data={statusData}
+              colors={statusColors}
+              label="Issue status breakdown donut chart"
+            />
 
             <div className="mt-6 pt-6 border-t border-border">
               <div className="flex items-center justify-between mb-4">

@@ -149,6 +149,25 @@
   border-radius: 0.25rem !important;
 }
 
+@keyframes top-page-loader-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+.top-page-loader-bar {
+  animation: top-page-loader-slide 700ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-page-loader-bar {
+    animation-duration: 1ms;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
